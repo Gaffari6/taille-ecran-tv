@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de Champ de Vision TV : l'Angle en Degrés (règle 30-40°)</title>
+<meta name="description" content="Calculez l'angle que votre téléviseur occupe depuis le canapé, en degrés, et vérifiez s'il entre dans la plage THX de 30 à 40°. Gratuit, immédiat.">
+<link rel="canonical" href="https://gaffari6.github.io/taille-ecran-tv/champ-vision.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>📺</span> Taille-Ecran-TV.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="support-mural.html">Support mural</a>
+      <a href="champ-vision.html">Champ de vision</a>
+      <a href="resolutions.html">Résolutions</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Champ de vision</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Immédiat</span>
+    <h1>Calculateur de <em>Champ de Vision</em></h1>
+    <p class="lead">L'angle occupé par l'écran est LA mesure du confort : 30° pour un usage détendu, 40° pour l'immersion cinéma. Entrez la distance et la taille : on vous donne l'angle exact et le verdict.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre configuration</h2>
+
+        <div class="field">
+          <label for="dist">Distance œil → écran — en cm</label>
+          <input type="number" id="dist" min="50" max="900" step="5" placeholder="Ex : 280" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="size">Taille de l'écran (diagonale) — en pouces</label>
+          <input type="number" id="size" min="15" max="130" step="1" placeholder="Ex : 65" inputmode="decimal">
+        </div>
+
+        <div class="field">
+          <label for="target">Angle visé</label>
+          <select id="target">
+            <option value="40">40° — immersion cinéma / jeux</option>
+            <option value="35" selected>35° — compromis idéal</option>
+            <option value="30">30° — visionnage détendu</option>
+          </select>
+        </div>
+
+        <button class="btn" id="calc" type="button">Calculer l'angle →</button>
+      </div>
+
+      <div class="card">
+        <div class="result" aria-live="polite">
+          <p class="placeholder" id="ph">Votre angle s'affichera ici 👇</p>
+          <div id="body" style="display:none">
+            <div class="size" id="angle">—</div>
+            <div class="cup" id="verdict">—</div>
+            <p class="sub" id="sub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="warn" style="display:none"></div>
+
+        <h3 style="font-size:1rem;margin:20px 0 8px;color:var(--primary-dark)">Repères d'angle selon la distance</h3>
+        <table>
+          <thead><tr><th>Distance</th><th>30°</th><th>35°</th><th>40°</th></tr></thead>
+          <tbody>
+            <tr><td>2,0 m</td><td>48"</td><td>57"</td><td>66"</td></tr>
+            <tr><td>2,5 m</td><td>60"</td><td>71"</td><td>82"</td></tr>
+            <tr><td>3,0 m</td><td>73"</td><td>85"</td><td>99"</td></tr>
+            <tr><td>3,5 m</td><td>85"</td><td>100"</td><td>115"</td></tr>
+            <tr><td>4,0 m</td><td>97"</td><td>114"</td><td>132"</td></tr>
+          </tbody>
+        </table>
+        <p class="hint" style="margin-top:8px">Taille d'écran idéale pour l'angle visé (écrans 16:9).</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Quel angle de vision pour une TV ?</h2>
+      <p>Le <strong>champ de vision</strong> est l'angle que l'écran occupe dans votre champ visuel depuis votre place. Il se calcule avec une simple règle de trigonométrie : la largeur de l'écran divisée par deux, divisée par la distance, donne la tangente de la moitié de l'angle — l'angle total est donc <strong>2 × arctan(largeur ÷ (2 × distance))</strong>. Notre calculateur fait ce calcul pour vous et compare le résultat aux repères reconnus :</p>
+      <ul>
+        <li><strong>Moins de 25°</strong> : l'écran est trop petit pour la distance — c'est le syndrome « TV posée trop loin ».</li>
+        <li><strong>30°</strong> : l'angle confortable du visionnage quotidien (info, séries).</li>
+        <li><strong>35°</strong> : le compromis souvent considéré comme optimal en 4K.</li>
+        <li><strong>40°</strong> : la recommandation THX pour l'immersion cinéma et les jeux vidéo.</li>
+        <li><strong>Plus de 50°</strong> : vous êtes trop près, les mouvements de caméra rapides deviennent fatigants et les pixels peuvent apparaître.</li>
+      </ul>
+
+      <h3>L'angle dépend aussi de la résolution</h3>
+      <p>À 40° de distance fixe, un écran 4K reste net, un Full HD commence à montrer sa trame. C'est pour cela que les recommandations de taille « selon la distance » intègrent la résolution — utilisez le <a href="index.html">calculateur principal</a> pour le couple distance + résolution, et ce calculateur pour vérifier l'angle d'une configuration existante.</p>
+
+      <div class="notice">
+        💡 <strong>Astuce de mesure</strong> : la distance se prend de l'<em>œil</em> au plan de l'écran, pas du mur au mur. Depuis un canapé enfoncé, ajoutez 20-30 cm à la distance mur-écran.
+      </div>
+
+      <h3>Et pour les places décentrées ?</h3>
+      <p>Un canapé placé de biais voit l'écran sous un angle supplémentaire : la règle pratique est que <strong>toutes les places doivent rester dans un cône de 30° autour de l'axe central</strong>. Si votre salon est large, privilégiez un <a href="support-mural.html">support à bras articulé</a> pour orienter l'écran, plutôt qu'un écran plus grand. Pour finir, le <a href="resolutions.html">comparatif des résolutions</a> détaille la densité de pixels de chaque taille à chaque distance.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Taille-Ecran-TV.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de taille</a>
+      <a href="support-mural.html">Support mural</a>
+      <a href="champ-vision.html">Champ de vision</a>
+      <a href="resolutions.html">Résolutions</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Taille-Ecran-TV.fr — Tous droits réservés · Outil indicatif de confort visuel.</div>
+</footer>
+
+<script>
+(function(){
+  function fr(n){ return (Math.round(n*10)/10).toLocaleString("fr-FR"); }
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var d = parseFloat(document.getElementById("dist").value);
+    var diagIn = parseFloat(document.getElementById("size").value);
+    var target = parseFloat(document.getElementById("target").value);
+
+    if(isNaN(d) || d < 50 || isNaN(diagIn) || diagIn < 15){
+      alert("Saisissez une distance (cm) et une diagonale (pouces) valides.");
+      return;
+    }
+
+    var diagCm = diagIn * 2.54;
+    var widthCm = diagCm * 16 / Math.sqrt(16*16 + 9*9);
+    var angle = 2 * Math.atan(widthCm / (2 * d)) * 180 / Math.PI;
+
+    // Taille idéale pour l'angle cible
+    var idealIn = (2 * d * Math.tan(target * Math.PI / 360)) / 0.8716 / 2.54;
+
+    var verdict, color;
+    if(angle < 25){ verdict = "Trop petit pour la distance"; color = "#c62828"; }
+    else if(angle < 30){ verdict = "Correct, un peu petit"; color = "#e65100"; }
+    else if(angle <= 40){ verdict = "✅ Zone idéale (30-40°)"; color = "var(--success)"; }
+    else if(angle <= 50){ verdict = "Immersion forte — acceptable en 4K"; color = "#e65100"; }
+    else { verdict = "Trop près — réduisez ou éloignez-vous"; color = "#c62828"; }
+
+    document.getElementById("ph").style.display = "none";
+    document.getElementById("body").style.display = "block";
+    document.getElementById("angle").textContent = fr(angle) + "°";
+    document.getElementById("angle").style.color = "var(--primary-dark)";
+    document.getElementById("verdict").textContent = verdict;
+    document.getElementById("verdict").style.color = color;
+    document.getElementById("sub").textContent =
+      "Largeur de l'écran : " + Math.round(widthCm) + " cm à " + fr(d/100) + " m — angle = 2 × arctan(" +
+      Math.round(widthCm) + " ÷ " + Math.round(2*d) + ").";
+
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Angle occupé<b>' + fr(angle) + '°</b></div>' +
+      '<div class="eq">Idéal à ' + target + '°<b>' + Math.round(idealIn) + '"</b></div>' +
+      '<div class="eq">Largeur écran<b>' + Math.round(widthCm) + ' cm</b></div>' +
+      '<div class="eq">Distance<b>' + fr(d/100) + ' m</b></div>';
+
+    var warn = document.getElementById("warn");
+    if(angle < 25){
+      warn.style.display = "block";
+      warn.innerHTML = "➡️ Pour atteindre " + target + "° à cette distance, visez un écran d'environ <strong>" + Math.round(idealIn) + " pouces</strong>.";
+    } else if(angle > 50){
+      warn.style.display = "block";
+      var dIdeal = widthCm / (2 * Math.tan(target * Math.PI / 360));
+      warn.innerHTML = "➡️ Éloignez-vous d'environ " + Math.round(d - dIdeal) + " cm (place idéale : " + Math.round(dIdeal) + " cm), ou changez d'écran.";
+    } else {
+      warn.style.display = "none";
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

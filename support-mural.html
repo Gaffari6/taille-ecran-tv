@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de Support Mural TV : Poids, Mur et Chevilles</title>
+<meta name="description" content="Quel support mural pour votre TV ? Calculez le poids de l'écran selon sa taille, le type de mur (placo, béton, brique) et les chevilles nécessaires. Gratuit.">
+<link rel="canonical" href="https://gaffari6.github.io/taille-ecran-tv/support-mural.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>📺</span> Taille-Ecran-TV.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="support-mural.html">Support mural</a>
+      <a href="champ-vision.html">Champ de vision</a>
+      <a href="resolutions.html">Résolutions</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Support mural</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Immédiat</span>
+    <h1>Calculateur de <em>Support Mural</em></h1>
+    <p class="lead">Taille de l'écran, type de mur, poids : on détermine le support adapté, le poids à prévoir et les chevilles à utiliser pour que votre TV tienne vraiment au mur.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre installation</h2>
+
+        <div class="field">
+          <label for="size">Taille de l'écran — en pouces</label>
+          <select id="size">
+            <option value="32">32"</option>
+            <option value="40">40"</option>
+            <option value="43">43"</option>
+            <option value="50">50"</option>
+            <option value="55" selected>55"</option>
+            <option value="65">65"</option>
+            <option value="75">75"</option>
+            <option value="85">85"</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="tech">Technologie de l'écran</label>
+          <select id="tech">
+            <option value="led">LED / LCD classique</option>
+            <option value="qled">QLED / NanoCell (plus lourd)</option>
+            <option value="oled">OLED (plus léger)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="wall">Type de mur</label>
+          <select id="wall">
+            <option value="beton">Béton / parpaing plein</option>
+            <option value="brique">Brique / pierre</option>
+            <option value="placo">Placo (cloison plâtre)</option>
+            <option value="bois">Bois / ossature bois</option>
+            <option value="meuble">Sur pied / meuble</option>
+          </select>
+          <p class="hint">Pas sûr ? Un aimant collé au mur ne tient pas = placo ; ça sonne creux = placo aussi.</p>
+        </div>
+
+        <div class="field">
+          <label for="type">Type de support</label>
+          <select id="type">
+            <option value="plat">Fixation à plat (pad)</option>
+            <option value="tilt">Avec inclinaison (tilt)</option>
+            <option value="articule">Bras articulé (pivot)</option>
+          </select>
+        </div>
+
+        <button class="btn" id="calc" type="button">Calculer mon installation →</button>
+      </div>
+
+      <div class="card">
+        <div class="result" aria-live="polite">
+          <p class="placeholder" id="ph">Votre recommandation s'affichera ici 👇</p>
+          <div id="body" style="display:none">
+            <div class="size" id="weight">—</div>
+            <div class="cup" id="support">—</div>
+            <p class="sub" id="sub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="warn" style="display:none"></div>
+
+        <h3 style="font-size:1rem;margin:20px 0 8px;color:var(--primary-dark)">Poids moyen des TV selon la taille</h3>
+        <table>
+          <thead><tr><th>Diagonale</th><th>LED</th><th>OLED</th></tr></thead>
+          <tbody>
+            <tr><td>43"</td><td>8-10 kg</td><td>9 kg</td></tr>
+            <tr><td>50"</td><td>11-14 kg</td><td>12 kg</td></tr>
+            <tr><td>55"</td><td>14-18 kg</td><td>15 kg</td></tr>
+            <tr><td>65"</td><td>20-25 kg</td><td>21 kg</td></tr>
+            <tr><td>75"</td><td>28-35 kg</td><td>27 kg</td></tr>
+            <tr><td>85"</td><td>40-50 kg</td><td>42 kg</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Bien choisir son support mural de TV</h2>
+      <p>Le support mural n'est pas un accessoire : c'est ce qui empêche votre écran de tomber. Trois critères le déterminent : <strong>le poids</strong> (écran + support + marge), <strong>la nature du mur</strong> et <strong>le type de mouvement</strong> voulu.</p>
+
+      <h3>1. La capacité du support : toujours × 1,5</h3>
+      <p>La règle d'or : le support doit supporter <strong>au moins une fois et demie le poids de votre écran</strong>. Un 65" LED de 22 kg exige donc un support certifié <strong>35 kg minimum</strong>. La marge absorbe les chocs lors du réglage, la fatigue des chevilles et les petits enfants qui s'accrochent au bord de l'écran.</p>
+
+      <h3>2. Le type de mur change tout</h3>
+      <ul>
+        <li><strong>Béton / parpaing plein</strong> : le plus fiable. Chevilles classiques M8 suffisent, tenue de 100 kg et plus.</li>
+        <li><strong>Brique pleine</strong> : très bon, chevilles à frapper ou chevilles à expansion.</li>
+        <li><strong>Placo (cloison)</strong> : le cas délicat. Il faut des <strong>chevilles à plaque Molly</strong> ou des <strong>ancres à fixation dans le trou</strong> (type toggle), réparties sur les montants. Jusqu'à 35-40 kg possible avec 4 points bien placés.</li>
+        <li><strong>Bois / ossature</strong> : visez les montants (vis à bois de 60-80 mm dans la structure, pas dans le panneau seul).</li>
+        <li><strong>Meuble / pied</strong> : vérifiez la charge du meuble et la stabilité ; c'est la solution la plus sûre si le mur est douteux.</li>
+      </ul>
+
+      <h3>3. Plat, inclinable ou articulé ?</h3>
+      <p>Le <strong>support plat</strong> tient l'écran à 3-5 cm du mur, c'est le plus robuste. L'<strong>inclinaison</strong> permet de baisser le regard si la TV est fixée haut. Le <strong>bras articulé</strong> offre le plus de liberté (rotation vers la table, sortie du mur) mais exerce un couple important : sur du placo, privilégiez-le uniquement avec 4 points d'ancrage sur montants.</p>
+
+      <div class="notice">
+        🔩 <strong>Alerte installation</strong> : un écran de 65" en bras articulé déployé exerce une force 3 à 4 fois supérieure au poids au point d'ancrage le plus proche. Ne fixez jamais un support lourd dans du placo seul sans chevilles adaptées, et si vous doutez, faites appel à un professionnel — la TV coûte plus cher que l'intervention.
+      </div>
+
+      <p>Pour finir, pensez à la <strong>hauteur</strong> : le centre de l'écran à 100-110 cm du sol, comme le calcule le <a href="index.html">calculateur principal</a>. Et avant de percer, vérifiez avec le <a href="champ-vision.html">calculateur de champ de vision</a> que la position choisie offre bien l'angle de 30 à 40°.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Taille-Ecran-TV.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de taille</a>
+      <a href="support-mural.html">Support mural</a>
+      <a href="champ-vision.html">Champ de vision</a>
+      <a href="resolutions.html">Résolutions</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Taille-Ecran-TV.fr — Tous droits réservés · Outil indicatif, demandez conseil en magasin pour les installations à risque.</div>
+</footer>
+
+<script>
+(function(){
+  // Poids estimé par diagonale (kg) : [LED, OLED] — fourchettes moyennes 2026
+  var WEIGHTS = {
+    "32": [5.5, 6], "37": [7, 7.5], "40": [8.5, 9], "43": [9.5, 9.5],
+    "50": [12.5, 12], "55": [16, 15], "65": [22.5, 21], "75": [31, 27], "85": [45, 42]
+  };
+
+  var WALLS = {
+    beton:  {name:"béton", reliable:true,  tip:"Chevilles M8 à expansion, 4 points. Tenue > 100 kg."},
+    brique: {name:"brique", reliable:true, tip:"Chevilles à frapper ou à expansion, 4 points."},
+    placo:  {name:"placo", reliable:false, tip:"Chevilles Molly ou toggles sur montants — 4 points minimum, jamais 2."},
+    bois:   {name:"bois", reliable:true,  tip:"Vis à bois 60-80 mm dans les montants, pas dans le panneau seul."},
+    meuble: {name:"meuble", reliable:true, tip:"Vérifiez la charge du meuble et la stabilité : solution sans perçage."}
+  };
+
+  function fr(n){ return (Math.round(n*10)/10).toLocaleString("fr-FR"); }
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var size = document.getElementById("size").value;
+    var tech = document.getElementById("tech").value;
+    var wall = document.getElementById("wall").value;
+    var type = document.getElementById("type").value;
+
+    var w = WEIGHTS[size] || [20, 18];
+    var screenW = (tech === "oled") ? w[1] : (tech === "qled" ? w[0] * 1.12 : w[0]);
+    var typeMult = (type === "articule") ? 1.5 : (type === "tilt" ? 1.15 : 1);
+    var needed = Math.ceil(screenW * typeMult * 1.5 / 5) * 5;  // capacité minimale arrondie à 5 kg
+
+    var typeNames = {plat:"fixation à plat", tilt:"support inclinable", articule:"bras articulé"};
+    var wallInfo = WALLS[wall];
+
+    document.getElementById("ph").style.display = "none";
+    document.getElementById("body").style.display = "block";
+    document.getElementById("weight").textContent = fr(screenW) + " kg";
+    document.getElementById("support").textContent = "Support ≥ " + needed + " kg · " + typeNames[type];
+    document.getElementById("sub").textContent =
+      "Écran " + size + "\"" + (tech === "oled" ? " OLED" : tech === "qled" ? " QLED" : " LED") +
+      " estimé " + fr(screenW) + " kg, marge de sécurité ×1,5 et coefficient du support " +
+      (type === "articule" ? "×1,5 (bras articulé)" : type === "tilt" ? "×1,15 (inclinable)" : "×1 (à plat)") + ".";
+
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Poids écran<b>' + fr(screenW) + ' kg</b></div>' +
+      '<div class="eq">Capacité requise<b>' + needed + ' kg</b></div>' +
+      '<div class="eq">Points d\'ancrage<b>' + (wall === "placo" || wall === "bois" ? "4" : "4") + '</b></div>' +
+      '<div class="eq">Mur<b>' + wallInfo.name + '</b></div>';
+
+    var warn = document.getElementById("warn");
+    warn.style.display = "block";
+    if(!wallInfo.reliable){
+      warn.innerHTML = "⚠️ <strong>Mur en " + wallInfo.name + "</strong> : " + wallInfo.tip +
+        " Au-delà de 30 kg, faites valider l'installation par un professionnel.";
+    } else if(type === "articule" && screenW > 25){
+      warn.innerHTML = "⚠️ <strong>Bras articulé sur un écran lourd</strong> : le couple à l'ancrage est multiplié par 3-4. Choisissez un support certifié " + needed + " kg minimum et ancrez dans la structure du mur.";
+    } else {
+      warn.innerHTML = "✅ <strong>Installation standard</strong> : " + wallInfo.tip + " Vérifiez le niveau et la répartition des 4 points avant de tendre complètement.";
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

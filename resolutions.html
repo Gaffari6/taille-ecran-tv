@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau Comparatif des Résolutions TV : HD, 4K, 8K par Taille et Distance</title>
+<meta name="description" content="Densité de pixels (ppi) et distance idéale pour chaque résolution — HD, Full HD, 4K, 8K — selon la taille du téléviseur : tableau complet et outil interactif.">
+<link rel="canonical" href="https://gaffari6.github.io/taille-ecran-tv/resolutions.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>📺</span> Taille-Ecran-TV.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="support-mural.html">Support mural</a>
+      <a href="champ-vision.html">Champ de vision</a>
+      <a href="resolutions.html">Résolutions</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Résolutions</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Référence</span>
+    <h1>Comparatif <em>Résolutions HD · 4K · 8K</em></h1>
+    <p class="lead">La même taille d'écran ne se vo pas à la même distance selon sa résolution. Densité de pixels, distances minimales et idéales : le tableau complet pour choisir.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px; color:var(--primary-dark)">Ma taille d'écran</h2>
+        <div class="field">
+          <label for="size">Diagonale — en pouces</label>
+          <select id="size">
+            <option value="32">32"</option>
+            <option value="40">40"</option>
+            <option value="43">43"</option>
+            <option value="50">50"</option>
+            <option value="55" selected>55"</option>
+            <option value="65">65"</option>
+            <option value="75">75"</option>
+            <option value="85">85"</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dist">Ma distance de visionnage — en cm</label>
+          <input type="number" id="dist" min="50" max="900" step="5" placeholder="Ex : 280" inputmode="decimal">
+        </div>
+        <button class="btn" id="calc" type="button">Analyser →</button>
+      </div>
+
+      <div class="card">
+        <div class="result" aria-live="polite">
+          <p class="placeholder" id="ph">L'analyse s'affichera ici 👇</p>
+          <div id="body" style="display:none">
+            <div class="size" id="ppi">—</div>
+            <div class="cup" id="verdict">—</div>
+            <p class="sub" id="sub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+        <div class="notice" id="warn" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Distances idéales par résolution et par taille</h2>
+      <table>
+        <thead>
+          <tr><th>Taille</th><th>HD 720p — min</th><th>Full HD — min</th><th>4K — min</th><th>8K — min</th><th>Idéal 30°</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>32"</td><td>1,5 m</td><td>1,0 m</td><td>0,5 m</td><td>0,3 m</td><td>1,7 m</td></tr>
+          <tr><td>43"</td><td>2,0 m</td><td>1,3 m</td><td>0,7 m</td><td>0,4 m</td><td>2,4 m</td></tr>
+          <tr><td>50"</td><td>2,3 m</td><td>1,5 m</td><td>0,8 m</td><td>0,4 m</td><td>2,7 m</td></tr>
+          <tr><td>55"</td><td>2,6 m</td><td>1,7 m</td><td>0,9 m</td><td>0,5 m</td><td>3,0 m</td></tr>
+          <tr><td>65"</td><td>3,0 m</td><td>2,0 m</td><td>1,0 m</td><td>0,5 m</td><td>3,6 m</td></tr>
+          <tr><td>75"</td><td>3,5 m</td><td>2,3 m</td><td>1,2 m</td><td>0,6 m</td><td>4,1 m</td></tr>
+          <tr><td>85"</td><td>4,0 m</td><td>2,6 m</td><td>1,3 m</td><td>0,7 m</td><td>4,7 m</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:8px">« Min » = distance minimale avant que les pixels deviennent visibles (repère 1,5× diagonale pour le 4K, 3× pour le Full HD). « Idéal 30° » = la taille occupe 30° de votre champ visuel, quelle que soit la résolution.</p>
+
+      <h2 style="margin-top:26px">Densité de pixels : le ppi qui change tout</h2>
+      <table>
+        <thead>
+          <tr><th>Résolution</th><th>Pixels</th><th>55"</th><th>65"</th><th>75"</th><th>85"</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HD (1366×768)</td><td>1,0 Mp</td><td>66 ppi</td><td>56 ppi</td><td>49 ppi</td><td>43 ppi</td></tr>
+          <tr><td>Full HD (1920×1080)</td><td>2,1 Mp</td><td>80 ppi</td><td>68 ppi</td><td>60 ppi</td><td>53 ppi</td></tr>
+          <tr><td>4K UHD (3840×2160)</td><td>8,3 Mp</td><td>160 ppi</td><td>136 ppi</td><td>119 ppi</td><td>105 ppi</td></tr>
+          <tr><td>8K (7680×4320)</td><td>33,2 Mp</td><td>321 ppi</td><td>272 ppi</td><td>238 ppi</td><td>211 ppi</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:8px">Plus le ppi est élevé, plus vous pouvez vous rapprocher sans voir la trame de pixels. L'œil distingue environ 60 ppi à 1 m : c'est le repère du « pixels invisibles ».</p>
+
+      <div class="notice">
+        💡 <strong>En résumé</strong> : en 4K, la limite de rapprochement est divisée par deux par rapport au Full HD — vous pouvez donc acheter un écran deux fois plus grand à distance égale. L'8K, lui, n'a d'intérêt qu'au-delà de 75 pouces ou très près de l'écran.
+      </div>
+
+      <h2 style="margin-top:26px">Quelle résolution pour quel usage ?</h2>
+      <ul>
+        <li><strong>Full HD (1080p)</strong> : encore présent sur les 32-43" d'entrée de gamme et les occasions. Suffisant pour la TV du chambre, insuffisant au-delà de 50".</li>
+        <li><strong>4K (2160p)</strong> : le standard depuis 2018, présent sur 95 % des modèles vendus. Streaming (Netflix, YouTube), PlayStation 5, films en UHD : c'est le choix par défaut.</li>
+        <li><strong>8K</strong> : contenu quasi inexistant, prix très élevé. Intéressant seulement en très grand format (85"+) et pour durer 8-10 ans.</li>
+        <li><strong>OLED vs LED</strong> : indépendant de la résolution — l'OLED améliore le contraste, pas la densité de pixels. Voir le <a href="support-mural.html">calculateur de support mural</a> pour le poids.</li>
+      </ul>
+      <p>Pour conclure : choisissez d'abord la <strong>taille</strong> avec le <a href="index.html">calculateur principal</a> (distance + résolution), vérifiez l'<strong>angle</strong> avec le <a href="champ-vision.html">champ de vision</a>, puis la <strong>fixation</strong> avec le support mural. Les trois étapes, et votre installation sera juste.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Taille-Ecran-TV.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de taille</a>
+      <a href="support-mural.html">Support mural</a>
+      <a href="champ-vision.html">Champ de vision</a>
+      <a href="resolutions.html">Résolutions</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Taille-Ecran-TV.fr — Tous droits réservés · Outil indicatif de confort visuel.</div>
+</footer>
+
+<script>
+(function(){
+  function fr(n){ return (Math.round(n*10)/10).toLocaleString("fr-FR"); }
+  var DIAG_PX = {hd:1490, fhd:2203, uhd:4394, 8k:8788};
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var diagIn = parseFloat(document.getElementById("size").value);
+    var d = parseFloat(document.getElementById("dist").value);
+    if(isNaN(d) || d < 50){ alert("Saisissez votre distance de visionnage en cm."); return; }
+
+    var ppi = {hd: DIAG_PX.hd / diagIn, fhd: DIAG_PX.fhd / diagIn, uhd: DIAG_PX.uhd / diagIn, k8: DIAG_PX["8k"] / diagIn};
+    var minCm = {hd: diagIn * 3 * 2.54, fhd: diagIn * 1.5 * 2.54, uhd: diagIn * 0.75 * 2.54, k8: diagIn * 0.4 * 2.54};
+
+    var verdict;
+    if(d < minCm.uhd){ verdict = "Visible : pixels à faible distance"; }
+    else if(d < minCm.fhd){ verdict = "✅ Parfait en 4K (et mieux en 8K)"; }
+    else if(d < minCm.hd){ verdict = "✅ Parfait en Full HD et 4K"; }
+    else { verdict = "✅ Confortable même en HD"; }
+
+    document.getElementById("ph").style.display = "none";
+    document.getElementById("body").style.display = "block";
+    document.getElementById("ppi").textContent = Math.round(ppi.uhd) + " ppi en 4K";
+    document.getElementById("verdict").textContent = verdict;
+    document.getElementById("verdict").style.color = (d < minCm.uhd) ? "#e65100" : "var(--success)";
+    document.getElementById("sub").textContent =
+      "Écran " + diagIn + "\" à " + fr(d/100) + " m — en 4K, les pixels ne deviennent visibles qu'à partir de " +
+      fr(minCm.uhd/100) + " m ; en Full HD qu'à " + fr(minCm.fhd/100) + " m.";
+
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Full HD<b>' + Math.round(ppi.fhd) + ' ppi</b></div>' +
+      '<div class="eq">4K<b>' + Math.round(ppi.uhd) + ' ppi</b></div>' +
+      '<div class="eq">8K<b>' + Math.round(ppi.k8) + ' ppi</b></div>' +
+      '<div class="eq">Rapprochement max 4K<b>' + fr(minCm.uhd/100) + ' m</b></div>';
+
+    var warn = document.getElementById("warn");
+    if(d < minCm.uhd){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ Trop près pour de la 4K à cette taille : reculez d'au moins " + Math.round(minCm.uhd - d) + " cm ou changez d'écran.";
+    } else if(d > minCm.hd * 1.5){
+      warn.style.display = "block";
+      warn.textContent = "➡️ Très loin pour cette taille : l'image sera petite dans votre champ visuel. Voyez le calculateur principal pour la taille idéale.";
+    } else {
+      warn.style.display = "none";
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

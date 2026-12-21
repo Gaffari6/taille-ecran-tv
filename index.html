@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de Taille d'Écran TV selon la Distance de Visionnage</title>
+<meta name="description" content="Quelle taille de TV pour votre canapé ? Calculez la taille d'écran idéale depuis la distance (4K ou Full HD), la hauteur de fixation murale et les dimensions en cm de l'écran. Gratuit.">
+<link rel="canonical" href="https://gaffari6.github.io/taille-ecran-tv/">
+<meta property="og:title" content="Calculateur de Taille d'Écran TV Gratuit">
+<meta property="og:description" content="Distance canapé → taille idéale en pouces, hauteur de fixation et tableau des tailles standard. Règle THX 30-40°.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Calculateur de Taille d'Écran TV",
+  "url":"https://gaffari6.github.io/taille-ecran-tv/",
+  "applicationCategory":"MultimediaApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>📺</span> Taille-Ecran-TV.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="support-mural.html">Support mural</a>
+      <a href="champ-vision.html">Champ de vision</a>
+      <a href="resolutions.html">Résolutions</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Calculateur de <em>Taille d'Écran TV</em></h1>
+    <p class="lead">Mesurez la distance entre votre canapé et l'emplacement de la TV : on vous donne la taille idéale en pouces (règle THX 30-40°), ses dimensions en cm et la hauteur de fixation parfaite. Ou inversement, depuis la taille de votre écran.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- FORMULAIRE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre salon</h2>
+
+        <div class="field">
+          <label for="mode">Sens du calcul</label>
+          <select id="mode">
+            <option value="dist">Je connais la distance → quelle taille ?</option>
+            <option value="size">Je connais la taille → quelle distance ?</option>
+          </select>
+        </div>
+
+        <div class="field" id="distField">
+          <label for="dist">Distance canapé → écran — en cm</label>
+          <input type="number" id="dist" min="80" max="800" step="5" placeholder="Ex : 280" inputmode="decimal">
+          <p class="hint">Du bord avant du coussin jusqu'au plan de l'écran.</p>
+        </div>
+
+        <div class="field" id="sizeField" style="display:none">
+          <label for="size">Taille de l'écran (diagonale) — en pouces</label>
+          <input type="number" id="size" min="20" max="120" step="1" placeholder="Ex : 55" inputmode="decimal">
+          <p class="hint">La taille annoncée par le fabricant (55", 65"…).</p>
+        </div>
+
+        <div class="field">
+          <label for="res">Résolution de l'écran</label>
+          <select id="res">
+            <option value="4k">4K / UHD (2160p) — le standard actuel</option>
+            <option value="fhd">Full HD (1080p)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="eye">Hauteur des yeux assis (optionnel) — en cm</label>
+          <input type="number" id="eye" min="60" max="180" step="1" placeholder="Ex : 105 (défaut)" inputmode="decimal">
+          <p class="hint">Sert à calculer la hauteur de fixation du centre de l'écran.</p>
+        </div>
+
+        <button class="btn" id="calc" type="button">Calculer →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Réinitialiser</button>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre recommandation s'affichera ici 👇</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="main">—</div>
+            <div class="cup" id="sub1">—</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="warn" style="display:none"></div>
+
+        <h3 style="font-size:1rem;margin:20px 0 8px;color:var(--primary-dark)">Tailles standard et largeur en cm</h3>
+        <table>
+          <thead><tr><th>Diagonale</th><th>Largeur</th><th>Hauteur</th><th>Idéal pour</th></tr></thead>
+          <tbody>
+            <tr><td>32"</td><td>82 cm</td><td>46 cm</td><td>Chambre · 1,5-2 m</td></tr>
+            <tr><td>43"</td><td>108 cm</td><td>61 cm</td><td>Petit salon · 2 m</td></tr>
+            <tr><td>50"</td><td>126 cm</td><td>71 cm</td><td>Salon moyen · 2,5 m</td></tr>
+            <tr><td>55"</td><td>139 cm</td><td>78 cm</td><td>Salon · 2,5-3 m</td></tr>
+            <tr><td>65"</td><td>164 cm</td><td>92 cm</td><td>Grand salon · 3-3,5 m</td></tr>
+            <tr><td>75"</td><td>189 cm</td><td>106 cm</td><td>Très grand · 3,5-4 m</td></tr>
+            <tr><td>85"</td><td>214 cm</td><td>120 cm</td><td>Cinéma maison · 4 m +</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUS-OUTILS -->
+  <section class="block">
+    <h2>Autres outils gratuits du site</h2>
+    <div class="tools-cards">
+      <a class="tool-card" href="support-mural.html">
+        <div class="ico">🔩</div>
+        <h3>Support mural</h3>
+        <p>Poids de l'écran, type de mur, chevilles : le bon fixation murale en 10 secondes.</p>
+      </a>
+      <a class="tool-card" href="champ-vision.html">
+        <div class="ico">📐</div>
+        <h3>Champ de vision</h3>
+        <p>Calculez l'angle en degrés occupé par votre écran : 30°, 40°, plus ?</p>
+      </a>
+      <a class="tool-card" href="resolutions.html">
+        <div class="ico">🖥️</div>
+        <h3>Comparatif résolutions</h3>
+        <p>HD, 4K, 8K : densité de pixels et distance idéale pour chaque taille.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTENU SEO -->
+  <section class="block">
+    <div class="card">
+      <h2>Quelle taille de téléviseur choisir selon la distance ?</h2>
+      <p>La règle la plus fiable reste la <strong>règle THX de 30 à 40°</strong> : votre écran doit occuper un angle de vision compris entre 30° et 40° depuis votre canapé. Concrètement, cela donne deux formules simples selon la résolution. En <strong>4K</strong>, la diagonale idéale (en mètres) vaut <strong>distance × 0,63</strong> : à 3 mètres du canapé, il vous faut environ <strong>74 pouces</strong> (188 cm de diagonale). En <strong>Full HD</strong>, on applique un facteur de <strong>0,9</strong> en moins, car un écran moins dense se voit de plus près sans que les pixels apparaissent : la taille idéale devient alors légèrement inférieure.</p>
+      <p>Le calculateur ci-dessus applique ces deux règles dans les deux sens : <strong>depuis la distance</strong> (quelle taille acheter ?) ou <strong>depuis la taille de l'écran</strong> (à quelle distance m'asseoir ?). Il affiche également les <strong>dimensions exactes en centimètres</strong> (largeur et hauteur de l'écran, utiles pour préparer le meuble ou le mur) et la <strong>hauteur de fixation idéale</strong> : le centre de l'écran doit se trouver à environ <strong>100 à 110 cm du sol</strong>, soit pile à la hauteur des yeux d'une personne assise sur son canapé.</p>
+
+      <h3>Pourquoi la résolution change-t-elle la taille recommandée ?</h3>
+      <p>Parce que la densité de pixels varie : un écran 4K de 65 pouces a la même finesse d'image qu'un Full HD de 32 pouces vu à la même distance. Si vous asseyez un Full HD de 75 pouces à 2 mètres, vous verrez la trame de pixels ; le même écran en 4K sera parfait à cette distance. Règle pratique : <strong>plus la résolution est élevée, plus vous pouvez vous rapprocher</strong> — et donc plus vous pouvez acheter grand pour une même pièce.</p>
+
+      <div class="notice">
+        ⚠️ <strong>Ces calculs sont des recommandations, pas des impératifs.</strong> Le confort visuel dépend aussi du contenu (sport, cinéma, jeux), de l'éclairage de la pièce et de votre sensibilité aux pixels. En cas d'hésitation entre deux tailles, prenez la plus grande : on regrette presque jamais d'avoir choisi un écran plus grand.
+      </div>
+
+      <h3>Et la hauteur de fixation ?</h3>
+      <p>Erreur classique : fixer la TV trop haut, comme au-dessus d'un cheminée. Résultat : cou tourné et image déformée. La bonne méthode :</p>
+      <ol>
+        <li>Mesurez la <strong>hauteur de vos yeux assis</strong> (environ 100 à 110 cm pour un adulte).</li>
+        <li>Le <strong>centre de l'écran</strong> doit tomber à cette hauteur exacte.</li>
+        <li>À 2,5-3 m de distance, l'écart entre le centre et le bas de l'écran est de 39 cm pour un 55" : le bord inférieur doit donc se trouver autour de <strong>65-70 cm du sol</strong>.</li>
+      </ol>
+      <p>Notre calculateur calcule automatiquement ces trois valeurs (centre, haut, bas) à partir de votre taille d'écran et de la hauteur de vos yeux. Pour le percer au mur, vérifiez ensuite le <a href="support-mural.html">calculateur de support mural</a> : poids maximal, type de mur et chevilles adaptées.</p>
+      <p>Enfin, pour vérifier que votre place préférée donne bien le bon angle, le <a href="champ-vision.html">calculateur de champ de vision</a> vous donne l'angle en degrés et le verdict 30-40°.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq-section">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Quelle taille de TV pour 3 mètres de distance ?</summary>
+      <p>En 4K, environ <strong>74 pouces</strong> (règle : 3 × 0,63 = 1,89 m de diagonale). En pratique, un 65" est très confortable à 3 m, et un 75" offre une immersion maximale dans la règle THX. Un 55" passe bien mais reste petit pour cette distance.</p>
+    </details>
+    <details>
+      <summary>Quelle taille de TV pour 2,5 mètres ?</summary>
+      <p>En 4K, la règle donne environ <strong>62 pouces</strong> : prenez un 65". En Full HD, restez sur un 43 à 50". Si votre salon fait moins de 2 m, un 43" reste la limite confortable.</p>
+    </details>
+    <details>
+      <summary>À quelle hauteur fixer la TV au mur ?</summary>
+      <p>Le <strong>centre de l'écran</strong> doit se trouver à <strong>100-110 cm du sol</strong>, à la hauteur de vos yeux quand vous êtes assis. Le bord inférieur d'un 55" tombe alors vers 65-70 cm. Évitez de fixer la TV au-dessus d'une cheminée : le regard permanent vers le haut fatigue la nuque.</p>
+    </details>
+    <details>
+      <summary>Full HD ou 4K : quelle différence pour le choix de la taille ?</summary>
+      <p>Le 4K permet de s'asseoir <strong>plus près</strong> pour un écran de même taille (ou de prendre un écran plus grand à distance égale). Sur une TV de plus de 50 pouces achetée aujourd'hui, le 4K est le standard : le Full HD se limite aux petites tailles ou aux écrans d'occasion.</p>
+    </details>
+    <details>
+      <summary>Faut-il acheter plus grand que prévu ?</summary>
+      <p>Dans la quasi-totalité des cas, <strong>oui</strong> : le regret « j'aurais pu prendre le 65" » est beaucoup plus fréquent que l'inverse. Vérifiez simplement que la largeur en cm (164 cm pour un 65") ne gêne pas votre mur ou votre meuble.</p>
+    </details>
+    <details>
+      <summary>Les OLED sont-ils plus agréables à voir de près ?</summary>
+      <p>Oui, légèrement : sans rétroéclairage, les pixels OLED ne scintillent pas et l'image reste nette à courte distance. La règle de la taille idéale reste valable, avec une tolance de quelques centimètres vers le rapprochement.</p>
+    </details>
+    <details>
+      <summary>Quelle taille de TV pour les jeux vidéo ?</summary>
+      <p>Les joueurs privilégient souvent <strong>10 à 15 % de plus</strong> que la taille recommandée pour le cinéma, car le champ de vision utile est centré. Avec une PS5 ou une Xbox Series X en 4K, appliquez la règle du calculateur et ajoutez une taille au-dessus si vous jouez à moins de 2,5 m.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Taille-Ecran-TV.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de taille</a>
+      <a href="support-mural.html">Support mural</a>
+      <a href="champ-vision.html">Champ de vision</a>
+      <a href="resolutions.html">Résolutions</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Taille-Ecran-TV.fr — Tous droits réservés · Outil indicatif de confort visuel.</div>
+</footer>
+
+<script>
+(function(){
+  function fr(n){ return (Math.round(n*10)/10).toLocaleString("fr-FR"); }
+
+  // Largeur / hauteur (16:9) à partir de la diagonale en pouces
+  function dimsFromDiag(diagIn){
+    var diagCm = diagIn * 2.54;
+    return {w: diagCm * 16 / Math.sqrt(16*16+9*9), h: diagCm * 9 / Math.sqrt(16*16+9*9), diagCm: diagCm};
+  }
+
+  var modeSel = document.getElementById("mode");
+  modeSel.addEventListener("change", function(){
+    var fromDist = modeSel.value === "dist";
+    document.getElementById("distField").style.display = fromDist ? "block" : "none";
+    document.getElementById("sizeField").style.display = fromDist ? "none" : "block";
+  });
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var fromDist = modeSel.value === "dist";
+    var res = document.getElementById("res").value;      // 4k | fhd
+    var eye = parseFloat(document.getElementById("eye").value);
+    if(isNaN(eye)) eye = 105;
+
+    var diagIn, distCm, distance;
+
+    if(fromDist){
+      distCm = parseFloat(document.getElementById("dist").value);
+      if(isNaN(distCm) || distCm < 80){
+        alert("Saisissez une distance d'au moins 80 cm entre le canapé et la TV.");
+        return;
+      }
+      distance = distCm / 100; // m
+      // 4K : diagonale (m) = distance × 0,63 — Full HD : facteur 0,9 en moins
+      var factor = 0.63 * (res === "fhd" ? 0.9 : 1);
+      diagIn = distance * factor / 0.0254;
+      // arrondi aux tailles standard proches
+      diagIn = Math.round(diagIn);
+    } else {
+      diagIn = parseFloat(document.getElementById("size").value);
+      if(isNaN(diagIn) || diagIn < 20){
+        alert("Saisissez la diagonale de votre écran en pouces (ex : 55).");
+        return;
+      }
+      var factor2 = 0.63 * (res === "fhd" ? 0.9 : 1);
+      distance = (diagIn * 0.0254) / factor2;
+      distCm = distance * 100;
+    }
+
+    var d = dimsFromDiag(diagIn);
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+
+    if(fromDist){
+      document.getElementById("main").textContent = diagIn + " pouces";
+      document.getElementById("sub1").textContent = "≈ " + Math.round(d.diagCm) + " cm de diagonale · " + Math.round(d.w) + " × " + Math.round(d.h) + " cm";
+      document.getElementById("resultSub").textContent =
+        "Distance de " + fr(distCm) + " cm en " + (res === "4k" ? "4K" : "Full HD") +
+        " — règle THX : diagonale = distance × 0,63" + (res === "fhd" ? " × 0,9" : "") + ".";
+    } else {
+      document.getElementById("main").textContent = fr(distance * 100) + " cm";
+      document.getElementById("sub1").textContent = "Distance idéale · écran " + diagIn + " pouces (" + Math.round(d.w) + " × " + Math.round(d.h) + " cm)";
+      document.getElementById("resultSub").textContent =
+        "Asseyez-vous entre " + Math.round(distance * 100 * 0.9) + " et " + Math.round(distance * 100 * 1.15) +
+        " cm de l'écran " + (res === "4k" ? "4K" : "Full HD") + " pour rester dans la zone 30-40°.";
+    }
+
+    // Hauteur de fixation (centre = hauteur des yeux)
+    var centerY = eye;
+    var bottom = centerY - d.h / 2;
+    var top = centerY + d.h / 2;
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Largeur écran<b>' + Math.round(d.w) + ' cm</b></div>' +
+      '<div class="eq">Hauteur écran<b>' + Math.round(d.h) + ' cm</b></div>' +
+      '<div class="eq">Centre au sol<b>' + Math.round(centerY) + ' cm</b></div>' +
+      '<div class="eq">Bord bas / haut<b>' + Math.round(bottom) + ' / ' + Math.round(top) + ' cm</b></div>';
+
+    var warn = document.getElementById("warn");
+    if(fromDist && diagIn > 85){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ Au-delà de 85 pouces, vérifiez la largeur de votre mur (" + Math.round(d.w) + " cm nécessaires) et le poids du transport avant l'achat.";
+    } else if(bottom < 40){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ Le bord bas tomberait à " + Math.round(bottom) + " cm du sol : l'écran est trop grand pour cette hauteur d'yeux, ou fixez-le plus haut (max centre 115 cm).";
+    } else {
+      warn.style.display = "none";
+    }
+
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    document.getElementById("dist").value = "";
+    document.getElementById("size").value = "";
+    document.getElementById("eye").value = "";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("warn").style.display = "none";
+  });
+})();
+</script>
+
+</body>
+</html>
